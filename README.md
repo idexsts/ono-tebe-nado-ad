@@ -6,7 +6,7 @@
 **[https://github.com/idexsts/ono-tebe-nado](https://github.com/idexsts/ono-tebe-nado)**
 
 ## 🛠️ Технологии
-* HTML5 (семантическая разметка)
+* HTML5 (разметка)
 * CSS3 (Flexbox, Grid, позиционирование)
 * Методология именования классов: БЭМ (Блок-Элемент-Модификатор)
 
