@@ -1,1 +1,338 @@
-/* место для вашего кода */
+/* ================= ОБЩИЕ СТИЛИ ================= */
+body {
+  /* Ширина и центрирование уже заданы в global.css */
+  padding: 20px 0; /* Небольшой отступ сверху и снизу для красоты */
+}
+
+/* Сброс маркеров у списков, где они не нужны */
+ul {
+  list-style: none;
+}
+
+/* ================= ШАПКА ================= */
+.header {
+  display: grid;
+  grid-template-columns: 1fr min-content 1fr;
+  align-items: center;
+  padding-bottom: 30px; /* Отступ от шапки до обложки */
+}
+
+/* Меню */
+.header__links-list {
+  display: flex;
+  gap: 30px; /* Расстояние между пунктами меню */
+  align-items: center;
+}
+
+.header__links-list-item {
+  list-style: circle; /* Кружочки-маркеры */
+  margin-left: 15px; /* Отступ от кружочка до текста */
+}
+
+.header__links-list-item_no-bullit {
+  list-style: none;
+  margin-left: 0;
+}
+
+.header__link {
+  text-decoration: underline;
+  text-underline-offset: 4px; /* Отступ подчёркивания для красоты */
+}
+
+.header__link_active {
+  text-decoration: none;
+}
+
+/* Логотип */
+.header__logo {
+  display: block;
+  width: 150px; /* Размер логотипа, подгоните под макет */
+}
+
+.header__logo-image {
+  display: block;
+}
+
+/* Адрес (общие стили для шапки и подвала) */
+.address {
+  font-style: normal;
+  font-size: 18px; /* Размер шрифта адреса */
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Ссылки не растягиваются */
+}
+
+.header__address {
+  justify-self: end; /* Прижимаем к правому краю в гриде */
+  max-width: 240px;
+}
+
+.address__link {
+  text-decoration: underline;
+  text-underline-offset: 3px;  
+}
+
+.address__text {
+  margin-top: 10px; /* Отступ между ссылками и физическим адресом */
+}
+
+/* ================= ОБЛОЖКА ================= */
+.cover {
+  position: relative;
+  min-height: 757px;
+  background-image: url('../images/cover.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  /* justify-content: space-between; <-- УДАЛИ ЭТУ СТРОКУ */
+  padding: 150px 40px;
+  margin-bottom: 80px;
+}
+
+/* Блок с текстом и кнопкой внизу обложки */
+.cover__description {
+  position: absolute; /* Вырываем из потока и позиционируем относительно .cover */
+  bottom: 40px;       /* Отступ от нижнего края картинки. Меняй это число! */
+  left: 40px;         /* Отступ слева (должен совпадать с боковым padding обложки) */
+  right: 40px;        /* Отступ справа */
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  padding: 0;
+}
+
+/* Оверлей */
+.overlay {
+  position: absolute;
+  inset: 0; /* Заменяет top/left/width/height */
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+/* Заголовок */
+.cover__title {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  font-size: 110px; /* Увеличили размер (подгоните под свой макет) */
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-weight: 700; /* Жирный шрифт */
+  letter-spacing: 20px; /* Вот это добавит расстояние между буквами */
+  margin: 0;
+}
+
+.aligned-text {
+  display: block;
+}
+
+.aligned-text_left {
+  text-align: left;
+}
+
+.aligned-text_center {
+  text-align: center;
+}
+
+.aligned-text_right {
+  text-align: right;
+}
+
+
+
+.cover__description-text {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 22px; 
+  word-spacing: 20px; 
+  letter-spacing: 2px;
+}
+
+/* Рамка остается ТОЛЬКО у кнопки */
+.bet-button {
+  background: transparent;
+  border: 1px solid #fff; /* Вот тут рамка нужна */
+  color: #fff;
+  padding: 15px 30px;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-size: 20px;
+  letter-spacing: 2px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.bet-button:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* ================= ЛОТЫ ================= */
+.lots {
+  margin-bottom: 80px;
+}
+
+.lots__heading {
+  font-size: 40px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  padding-left: 20px; /* Небольшой отступ слева */
+}
+
+.lots__card-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around; /* Распределяет карточки по ширине контейнера */
+  gap: 20px; /* Расстояние между карточками */
+  margin-bottom: 30px;
+}
+
+.lots__card-list-item {
+  width: 325px; /* Ширина карточки из макета (подгони, если нужно) */
+  min-height: 464px; /* Высота карточки из макета */
+}
+
+.card-link {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+/* Фоны карточек */
+.card_type_film {
+  background-image: url('../images/card-lot-01.jpg');
+}
+
+.card_type_book {
+  background-image: url('../images/card-lot-02.jpg');
+}
+
+.card_type_picture {
+  background-image: url('../images/card-lot-03.jpg');
+}
+
+/* Контент карточки поверх оверлея */
+.card__title,
+.card__text {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+}
+
+.card__title {
+  font-size: 24px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-decoration: underline; /* ПОДЧЕРКИВАЕМ ТОЛЬКО ЗАГОЛОВОК */
+  text-underline-offset: 4px;
+}
+
+.card__text {
+  font-size: 16px;
+  line-height: 1.4;
+  margin-top: auto; /* Прижимаем текст к низу, если нужно */
+}
+
+.lots__look-more-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 18px;
+}
+
+/* ================= ОБ АУКЦИОНЕ ================= */
+.about {
+  display: grid;
+  grid-template-columns: 350px 1fr; /* Левая колонка шире, чтобы поместить круг */
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.about__logo {
+  width: 150px;
+  height: 150px;
+  background-color: #000;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto; /* Центрируем круг в колонке */
+}
+
+.about__logo-image {
+  width: 80px; /* Размер белого логотипа внутри круга */
+}
+
+.about__title {
+  font-size: 40px;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 25px; /* Отступ между абзацами */
+}
+
+.about__text p {
+  margin: 0;
+  line-height: 1.6;
+  font-size: 18px;
+}
+
+/* ================= ПОДВАЛ ================= */
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: start;
+  padding: 40px 0;
+}
+
+.footer__address {
+  max-width: 240px;
+}
+
+.footer__menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Центрируем меню */
+  gap: 15px;
+}
+
+.footer__menu-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 18px;
+}
+
+.footer__menu-link_active {
+  text-decoration: none;
+}
+
+.footer__social-list {
+  display: flex;
+  justify-content: flex-end; /* Прижимаем иконки к правому краю */
+  gap: 20px;
+}
+
+.footer__social-icon {
+  width: 48px; /* Размер иконок соцсетей */
+  height: 48px;
+  display: block;
+}
